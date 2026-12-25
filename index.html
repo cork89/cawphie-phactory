@@ -179,6 +179,8 @@ const longDog = (function () {
 // Phones keep web audio locked until a finger lifts, and iPhones also mute it with the silent switch
 // unless the page says it plays media. The game reads cafeAudio.running before starting music.
 window.cafeAudio = { running: false };
+// Godot loses the controller's real name in a browser; the game asks here so prompts match its buttons.
+window.cafePad = { name: function (i) { var p = navigator.getGamepads ? navigator.getGamepads()[i] : null; return p ? p.id : ''; } };
 (function () {
 	const Real = window.AudioContext || window.webkitAudioContext;
 	if (!Real) {
@@ -216,7 +218,7 @@ window.cafeAudio = { running: false };
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":6625692,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":6655052,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
